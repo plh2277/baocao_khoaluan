@@ -49,8 +49,8 @@
 \normalsize
 \setlength{\onelineskip}{\baselineskip}
 
-% Line spacing (1.5 spacing visually aligned with Word 13pt Times New Roman)
-\setSpacing{1.3}
+% Line spacing (Word 1.5 lines for 13pt Times New Roman: ~22.5pt baseline skip)
+\setSpacing{1.45}
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{6pt}
 
@@ -264,18 +264,14 @@
 \committeememberC{}
 
 % =========================================================================
-% 7. COVER BORDER HELPER (TikZ double border aligned to A4 margins)
+% 7. COVER BORDER HELPER (Single solid border aligned to A4 margins)
 % =========================================================================
 \newcommand{\drawcoverborder}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \draw[line width=1.8pt]
+    \draw[line width=1pt]
       ([xshift=2.0cm, yshift=-1.5cm]current page.north west)
       rectangle
       ([xshift=-1.5cm, yshift=1.5cm]current page.south east);
-    \draw[line width=0.6pt]
-      ([xshift=2.15cm, yshift=-1.65cm]current page.north west)
-      rectangle
-      ([xshift=-1.65cm, yshift=1.65cm]current page.south east);
   \end{tikzpicture}%
 }
 
@@ -310,7 +306,12 @@
         \@author
         \ifdefempty{\@secondauthor}{}{\\ \@secondauthor}\par
       }
-      \vspace{1.5cm}
+    \end{center}
+    \vspace{1.5cm}
+    \hspace*{0.8cm}%
+    \begin{minipage}{\dimexpr\textwidth-1.6cm\relax}
+      \SingleSpacing
+      \raggedright
       {\bfseries\Large\MakeUppercase{\@title}\par}
       \vspace{1.5cm}
       {\bfseries\large
@@ -322,7 +323,9 @@
           CHUYÊN NGÀNH: \MakeUppercase{\@major}\par
         }%
       }
-      \vfill
+    \end{minipage}
+    \vfill
+    \begin{center}
       {\normalsize \@city\space -- Năm \@thesisyear\par}
       \vspace*{0.4cm}
     \end{center}
@@ -355,12 +358,14 @@
           CHUYÊN NGÀNH: \MakeUppercase{\@major}\par
         }%
       }
-      \vspace{1.6cm}
-      {\bfseries\Large\MakeUppercase{\@title}\par}
     \end{center}
-    \vspace{1.8cm}
-    \hspace*{1.2cm}%
-    \begin{minipage}{\dimexpr\textwidth-2.4cm\relax}
+    \vspace{1.6cm}
+    \hspace*{0.8cm}%
+    \begin{minipage}{\dimexpr\textwidth-1.6cm\relax}
+      \SingleSpacing
+      \raggedright
+      {\bfseries\Large\MakeUppercase{\@title}\par}
+      \vspace{1.8cm}
       \setSpacing{1.35}
       \normalsize
       \textbf{Họ và tên sinh viên:} \@author\par
@@ -486,8 +491,11 @@
 \nobibintoc
 \AtBeginDocument{%
   \@ifpackageloaded{biblatex}{%
-    \AtBeginBibliography{\SingleSpacing}%
+    \AtBeginBibliography{\SingleSpacing\emergencystretch=2em}%
     \setlength{\bibitemsep}{6pt}%
+    % In đậm tên sách và tên bài báo (kèm ngoặc kép) theo mẫu §I.8
+    \DeclareFieldFormat{title}{\mkbibbold{#1}}%
+    \DeclareFieldFormat[article,inbook,incollection,inproceedings,online,patent,thesis,unpublished]{title}{\mkbibquote{\mkbibbold{#1\isdot}}}%
   }{}%
 }
 
