@@ -1,0 +1,25 @@
+# LaTeX build artifacts (giữ lại main.pdf để xem trước trên GitHub)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nlo
+*.nls
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# OS / Editor
+.DS_Store
+Thumbs.db

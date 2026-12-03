@@ -1,0 +1,165 @@
+% !TEX program = xelatex
+% !BIB program = biber
+% =========================================================================
+% MẪU BÁO CÁO KHÓA LUẬN TỐT NGHIỆP
+% Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM - Khoa Điện tử - Viễn thông
+% Căn chỉnh theo: Hướng dẫn KLTN (cập nhật 8/2023) & Đề mục báo cáo
+% Biên dịch cục bộ bằng: latexmk -xelatex main.tex
+% =========================================================================
+
+\documentclass{caltech_thesis}
+
+% Toán học & Font Times New Roman cho XeLaTeX
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage[no-math]{fontspec}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+}{%
+  \IfFontExistsTF{Liberation Serif}{%
+    \setmainfont{Liberation Serif}%
+  }{%
+    \setmainfont{TeX Gyre Termes}%
+  }%
+}
+
+% Ngôn ngữ tiếng Việt & tiếng Anh (cho phần Abstract)
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+
+% Hỗ trợ nạp mục lớn từ thư mục con (ảnh/dữ liệu dùng đường dẫn tương đối theo từng chương)
+\usepackage{import}
+
+% Bảng đẹp, sơ đồ khối, URL và siêu liên kết PDF
+\usepackage{booktabs}
+\usetikzlibrary{positioning}
+\usepackage[hyphens]{url}
+
+% Tài liệu tham khảo chuẩn IEEE [1], [2], ... (theo mục I.8)
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none,
+  language=english
+]{biblatex}
+\addbibresource{example.bib}
+
+\usepackage[hidelinks,unicode,plainpages=false,pdfpagelabels=true]{hyperref}
+
+% =========================================================================
+% THÔNG TIN KHÓA LUẬN (Điền thông tin thực tế của bạn tại đây)
+% =========================================================================
+\title{Tên đề tài khóa luận tốt nghiệp bằng tiếng Việt}
+\englishtitle{Graduation Thesis Title in English}
+
+\author{Nguyễn Văn A}
+\studentid{22200001}
+% Nếu làm chung 2 sinh viên thì bỏ dấu % hai dòng dưới:
+% \secondauthor{Trần Thị B}
+% \secondstudentid{22200002}
+
+% Đổi thành ĐỒ ÁN TỐT NGHIỆP CỬ NHÂN / đồ án tốt nghiệp nếu làm Đồ án/Seminar TN
+\thesistype{KHÓA LUẬN TỐT NGHIỆP CỬ NHÂN}
+\thesistypelower{khóa luận tốt nghiệp}
+
+\field{KỸ THUẬT ĐIỆN TỬ - VIỄN THÔNG}
+% Ghi chú quy định: nếu là chương trình đề án thì để trống \major{} để ẩn dòng Chuyên ngành
+\major{Viễn thông và Mạng}
+
+\advisor{TS. Giảng viên hướng dẫn 1}
+% Nếu có GVHD thứ 2 thì điền vào đây (để trống nếu chỉ có 1 GVHD):
+% \coadvisor{ThS. Giảng viên hướng dẫn 2}
+
+\city{Thành phố Hồ Chí Minh}
+\thesisyear{2026}
+
+% Nếu muốn chèn logo Trường ở bìa ngoài, chép ảnh logo vào thư mục dự án và khai báo:
+% \unilogo{hcmus_logo.png}
+
+% Thông tin Hội đồng cho Trang xác nhận chỉnh sửa (mục 3 - điền sau khi bảo vệ)
+\defensedate{..... tháng ..... năm ......}
+\committeechair{}
+\committeesecretary{}
+\committeememberA{}
+\committeememberB{}
+\committeememberC{}
+
+% =========================================================================
+\begin{document}
+
+% Các trang bìa & xác nhận không đánh số trang
+\pagenumbering{Alph}
+
+% (1) TRANG BÌA NGOÀI
+\makeoutercover
+
+% (2) TRANG BÌA TRONG
+\makeinnercover
+
+% (3) TRANG XÁC NHẬN CHỈNH SỬA
+% Lưu ý quy định: Trang này đưa vào bản báo cáo hoàn chỉnh SAU khi bảo vệ đề tài.
+% Khi in bản nộp trước bảo vệ, hãy thêm dấu % trước dòng \makeconfirmationpage.
+\makeconfirmationpage
+
+% =========================================================================
+% PHẦN ĐẦU (Đánh số trang La Mã thường: i, ii, iii, ... ở góc dưới phải)
+% =========================================================================
+\frontmatter
+
+% (4) LỜI CẢM ƠN
+\input{frontmatter/loi_cam_on}
+
+% (5) TRANG CAM KẾT TÍNH TRUNG THỰC CỦA BÁO CÁO (theo mẫu quy định)
+\makedeclarationpage
+
+% (6) TÓM TẮT KHÓA LUẬN (Tiếng Việt & Tiếng Anh)
+\input{frontmatter/tom_tat}
+\input{frontmatter/abstract}
+
+% (7) MỤC LỤC
+\tableofcontents*
+\clearpage
+
+% (8) DANH SÁCH CHỮ VIẾT TẮT
+\input{frontmatter/chu_viet_tat}
+
+% (9) DANH SÁCH HÌNH
+\listoffigures
+\clearpage
+
+% (10) DANH SÁCH BẢNG
+\listoftables
+\clearpage
+
+% =========================================================================
+% PHẦN NỘI DUNG CHÍNH (Đánh số trang Ả Rập 1, 2, 3, ... ở góc dưới phải)
+% Tổng độ dài toàn báo cáo không quá 50 trang (không kể Phụ lục)
+% =========================================================================
+\mainmatter
+
+% (11) CHƯƠNG 1: GIỚI THIỆU ĐỀ TÀI (1 file riêng - chủ yếu chữ)
+\input{chapters/chuong1_gioi_thieu}
+
+% (12) NỘI DUNG CHÍNH (mỗi chương nằm trong thư mục riêng kèm images/ và data/)
+\subimport{chapters/chuong2_co_so_ly_thuyet/}{chuong2_co_so_ly_thuyet}
+\subimport{chapters/chuong3_phuong_phap/}{chuong3_phuong_phap}
+\subimport{chapters/chuong4_ket_qua/}{chuong4_ket_qua}
+
+% (13) CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN (1 file riêng - chủ yếu chữ)
+\input{chapters/chuong5_ket_luan}
+
+% =========================================================================
+% (14) TÀI LIỆU THAM KHẢO (Chuẩn IEEE [1], [2], ... từ example.bib)
+% =========================================================================
+\clearpage
+\phantomsection
+\printbibliography[heading=bibintoc,title={TÀI LIỆU THAM KHẢO}]
+
+% =========================================================================
+% (15) PHỤ LỤC (Thư mục riêng kèm images/ và data/; bỏ nếu không có phụ lục)
+% =========================================================================
+\appendix
+\subimport{appendix/}{phu_luc}
+
+\end{document}

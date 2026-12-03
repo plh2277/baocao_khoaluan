@@ -1,0 +1,27 @@
+% (12a) CHƯƠNG 2: CƠ SỞ LÝ THUYẾT (khoảng 10 - 15 trang)
+% Lưu ý: Được nạp qua \subimport nên ảnh và dữ liệu dùng đường dẫn cục bộ (vd: images/...)
+\chapter{Cơ sở lý thuyết}
+
+\section{Các khái niệm và kiến thức nền tảng}
+[Trình bày ngắn gọn các lý thuyết liên quan trực tiếp đến phần thực hiện chính (khoảng 10--15 trang). Các từ chuyên ngành mới khi phiên dịch kèm theo tiếng Anh trong ngoặc đơn.]
+
+\section{Mô hình hệ thống}
+[Mô tả sơ đồ khối và phân tích chi tiết các thành phần của hệ thống như minh họa ở Hình~\ref{fig:system_model}.]
+
+\begin{figure}[htbp]
+  \centering
+  % Sơ đồ vẽ bằng TikZ nằm trong thư mục images/ của Chương 2:
+  \input{images/so_do_khoi}
+  % Nếu chèn ảnh PNG/PDF/JPG từ thư mục images/ của Chương 2, dùng:
+  % \includegraphics[width=0.8\textwidth]{images/ten_hinh.png}
+  \caption{Sơ đồ khối tổng quát của hệ thống mẫu}
+  \label{fig:system_model}
+\end{figure}
+
+\section{Cơ sở toán học}
+[Trình bày mô hình toán học rõ ràng, có giải thích đầy đủ tất cả ký hiệu. Ví dụ phương trình tín hiệu thu:]
+\begin{equation}
+  \mathbf{y} = \mathbf{H}\mathbf{x} + \mathbf{n},
+  \label{eq:signal_model}
+\end{equation}
+trong đó $\mathbf{y}$ là véc-tơ tín hiệu thu, $\mathbf{H}$ là ma trận kênh truyền, $\mathbf{x}$ là véc-tơ tín hiệu phát và $\mathbf{n}$ là véc-tơ nhiễu trắng Gauss cộng (AWGN).

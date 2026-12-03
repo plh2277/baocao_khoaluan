@@ -1,0 +1,11 @@
+% Sơ đồ khối mẫu của Chương 2 (được nạp bằng \input{images/so_do_khoi})
+\begin{tikzpicture}[
+  block/.style={draw, rectangle, minimum height=1.1cm, minimum width=2.6cm, align=center, font=\small},
+  >=latex
+]
+  \node[block] (tx) {Đầu phát\\(Transmitter)};
+  \node[block, right=1.5cm of tx] (ch) {Kênh truyền\\(Channel)};
+  \node[block, right=1.5cm of ch] (rx) {Đầu thu\\(Receiver)};
+  \draw[->, thick] (tx) -- (ch);
+  \draw[->, thick] (ch) -- (rx);
+\end{tikzpicture}
